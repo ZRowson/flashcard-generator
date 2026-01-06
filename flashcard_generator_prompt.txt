@@ -1,0 +1,142 @@
+PROJECT: Markdown Notes to Flashcards Generator
+
+OVERVIEW:
+Create a command-line application that processes markdown (.md) files containing class reading notes and automatically generates flashcards from the content. The application should intelligently extract key concepts, definitions, and important information to create effective study materials.
+
+REQUIREMENTS:
+
+1. INPUT PROCESSING:
+   - Accept one or more .md files as input
+   - Support batch processing of multiple files in a directory
+   - Parse markdown formatting (headers, lists, bold/italic text, code blocks)
+   - Handle various note-taking styles and structures
+
+2. FLASHCARD GENERATION:
+   - Automatically identify key concepts, terms, and definitions
+   - Extract question-worthy information from the notes
+   - Generate front/back flashcard pairs
+   - Support different flashcard types:
+     * Definition cards (term → definition)
+     * Concept explanation cards (concept → explanation)
+     * Fill-in-the-blank cards
+     * Question-answer pairs
+
+3. OUTPUT FORMATS:
+   - Export flashcards in multiple formats:
+     * JSON (for programmatic use)
+     * CSV (for import into spreadsheet tools)
+     * Anki format (.apkg or .txt for Anki import)
+     * Plain text format (human-readable)
+   - Include metadata (source file, topic, date created)
+
+4. SMART EXTRACTION FEATURES:
+   - Prioritize content marked as important (bold, headers, highlighted)
+   - Detect definitions (phrases like "X is defined as...", "X means...")
+   - Extract list items as potential flashcard candidates
+   - Identify key terms from headings and subheadings
+   - Avoid creating cards from examples or meta-content unless relevant
+
+5. CUSTOMIZATION OPTIONS:
+   - Allow users to specify:
+     * Minimum/maximum number of flashcards per file
+     * Which sections to focus on (by header name)
+     * Keywords or topics to prioritize
+     * Flashcard difficulty level preferences
+   - Configuration file support for default settings
+
+6. USER INTERFACE:
+   - Clear command-line interface with help documentation
+   - Progress indicators for batch processing
+   - Preview mode to review generated flashcards before export
+   - Interactive mode to approve/reject/edit individual cards
+   - Statistics summary (number of cards created, coverage %)
+
+7. QUALITY CONTROLS:
+   - Avoid duplicate or near-duplicate flashcards
+   - Filter out cards that are too vague or too obvious
+   - Ensure question-answer pairs are coherent and meaningful
+   - Flag potentially low-quality cards for user review
+
+TECHNICAL SPECIFICATIONS:
+
+- Language: Python (preferred for text processing and flexibility)
+- Dependencies: Use standard libraries where possible; minimize external dependencies
+- File structure: Modular design with separate components for:
+  * Markdown parsing
+  * Content extraction
+  * Flashcard generation
+  * Export functionality
+  * CLI interface
+- Error handling: Graceful handling of malformed markdown, empty files, etc.
+- Testing: Include unit tests for core functionality
+
+EXAMPLE USAGE:
+```
+# Process a single file
+python flashcard_generator.py notes/lecture1.md -o output/flashcards.json
+
+# Batch process all files in a directory
+python flashcard_generator.py notes/ -o output/ --format anki
+
+# Interactive mode with preview
+python flashcard_generator.py notes/chapter3.md --interactive
+
+# Custom settings
+python flashcard_generator.py notes/ --max-cards 50 --focus-headers "Key Concepts,Definitions"
+```
+
+SAMPLE INPUT (notes.md):
+```markdown
+# Chapter 5: Object-Oriented Programming
+
+## Key Concepts
+
+**Encapsulation** is the bundling of data and methods that operate on that data within a single unit (class).
+
+**Inheritance** allows a class to inherit properties and methods from another class, promoting code reuse.
+
+## Important Principles
+
+- Polymorphism enables objects of different classes to be treated as objects of a common parent class
+- Abstraction involves hiding complex implementation details and showing only necessary features
+- Classes serve as blueprints for creating objects
+
+## Examples
+[Examples would be parsed but not necessarily converted to flashcards unless they contain key insights]
+```
+
+SAMPLE OUTPUT (flashcards.json):
+```json
+[
+  {
+    "front": "What is encapsulation in OOP?",
+    "back": "The bundling of data and methods that operate on that data within a single unit (class)",
+    "source": "notes.md",
+    "topic": "Object-Oriented Programming",
+    "type": "definition"
+  },
+  {
+    "front": "Inheritance",
+    "back": "Allows a class to inherit properties and methods from another class, promoting code reuse",
+    "source": "notes.md",
+    "topic": "Object-Oriented Programming",
+    "type": "definition"
+  }
+]
+```
+
+ADDITIONAL CONSIDERATIONS:
+- Make the code well-documented with docstrings
+- Include a README.md with setup instructions and usage examples
+- Consider adding a simple GUI option in the future
+- Think about integration with popular flashcard apps (Anki, Quizlet)
+- Ensure cross-platform compatibility (Windows, Mac, Linux)
+
+SUCCESS CRITERIA:
+- Application successfully processes various markdown note formats
+- Generates meaningful, study-worthy flashcards
+- Exports in at least 2 different formats
+- Has clear documentation and is easy to use
+- Handles edge cases gracefully
+
+Please implement this application with clean, maintainable code following Python best practices.

@@ -1,0 +1,15 @@
+# Python 3.7+ is required
+
+# Base Requirements (no external dependencies for standard mode)
+# The application uses only Python standard library for basic extraction
+
+# Optional: AI-Powered Extraction
+# Uncomment and install for AI-powered concept extraction:
+anthropic>=0.18.0
+
+# To install AI dependencies:
+# pip install anthropic
+
+# To use AI extraction, you'll need an API key from Anthropic:
+# Get one at: https://console.anthropic.com/
+# Set it as: export ANTHROPIC_API_KEY='your-key-here'
